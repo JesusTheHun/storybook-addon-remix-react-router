@@ -16,12 +16,14 @@ export function normalizeHistory({ navigationHistory, location, routes }: Normal
       const { path: userPath, pathParams, searchParams, hash, state, isInitialLocation } = compactNavigationHistory[i];
       if (isInitialLocation) initialIndex = i;
 
+      const stringifiedPathParams = stringifyPathParams(pathParams);
       const inferredPath = inferLocationPathFromRoutes(routes);
-      const computedPath = typeof userPath === 'function' ? userPath(inferredPath, pathParams ?? {}) : userPath;
+      const computedPath =
+        typeof userPath === 'function' ? userPath(inferredPath, stringifiedPathParams ?? {}) : userPath;
       const path = computedPath ?? inferredPath;
 
       initialEntries.push({
-        pathname: generatePath(path ?? '/', pathParams),
+        pathname: generatePath(path ?? '/', stringifiedPathParams),
         search: new URLSearchParams(searchParams).toString(),
         hash,
         state,
@@ -38,14 +40,15 @@ export function normalizeHistory({ navigationHistory, location, routes }: Normal
 
   const { path: userPath, pathParams, searchParams, hash, state } = location ?? {};
 
+  const stringifiedPathParams = stringifyPathParams(pathParams);
   const inferredPath = inferLocationPathFromRoutes(routes);
-  const computedPath = typeof userPath === 'function' ? userPath(inferredPath, pathParams ?? {}) : userPath;
+  const computedPath = typeof userPath === 'function' ? userPath(inferredPath, stringifiedPathParams ?? {}) : userPath;
   const path = computedPath ?? inferredPath;
 
   const initialIndex = 0;
   const initialEntries: InitialEntry[] = [
     {
-      pathname: generatePath(path, pathParams),
+      pathname: generatePath(path, stringifiedPathParams),
       search: new URLSearchParams(searchParams).toString(),
       hash,
       state,
@@ -56,6 +59,12 @@ export function normalizeHistory({ navigationHistory, location, routes }: Normal
     initialEntries,
     initialIndex,
   };
+}
+
+function stringifyPathParams(pathParams: Record<string, string | number> | undefined) {
+  if (pathParams === undefined) return undefined;
+
+  return Object.fromEntries(Object.entries(pathParams).map(([name, value]) => [name, String(value)]));
 }
 
 export function inferLocationPathFromRoutes(routes: RouterRoute[] = [], basePath = '/'): string {

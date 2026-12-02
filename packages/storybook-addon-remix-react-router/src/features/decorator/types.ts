@@ -17,7 +17,9 @@ export type RouterParameters = {
 };
 
 export type LocationParameters<PathParams extends Record<string, string | number> = Record<string, string | number>> = {
-  path?: string | ((inferredPath: string, pathParams: PathParams) => string | undefined);
+  // The params are stringified before they reach the callback : that is what ends up in the URL,
+  // and `generatePath` does not accept numbers.
+  path?: string | ((inferredPath: string, pathParams: { [Key in keyof PathParams]: string }) => string | undefined);
   pathParams?: PathParams;
   searchParams?: ConstructorParameters<typeof URLSearchParams>[0];
   hash?: string;
