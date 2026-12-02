@@ -15,9 +15,9 @@ export function RouterLogger() {
 
   const buildEventData = useNavigationEventBuilder();
 
-  const storyLoadedEmittedLocationKeyRef = useRef<string>();
-  const lastNavigationEventLocationKeyRef = useRef<string>();
-  const lastRouteMatchesRef = useRef<RouteMatch[]>();
+  const storyLoadedEmittedLocationKeyRef = useRef<string | undefined>(undefined);
+  const lastNavigationEventLocationKeyRef = useRef<string | undefined>(undefined);
+  const lastRouteMatchesRef = useRef<RouteMatch[] | undefined>(undefined);
 
   const storyLoaded = storyLoadedEmittedLocationKeyRef.current !== undefined;
   const shouldEmitNavigationEvents = storyLoaded && location.key !== storyLoadedEmittedLocationKeyRef.current;

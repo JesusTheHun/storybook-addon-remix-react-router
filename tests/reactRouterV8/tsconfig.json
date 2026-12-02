@@ -14,6 +14,16 @@
     "moduleResolution": "bundler",
     "noImplicitAny": true,
     "noUncheckedIndexedAccess": false,
+    // The addon is linked from the workspace, so its `.d.ts` files resolve `react` and
+    // `react-router` from its own node_modules. These mappings force the whole program onto the
+    // versions under test here. `react-router` is mapped to a file because the package has no
+    // `types` field for a directory lookup to find.
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-router": ["./node_modules/react-router/dist/production/index.d.ts"],
+      "react-router/*": ["./node_modules/react-router/*"]
+    },
     "skipLibCheck": true,
     "target": "esnext"
   }

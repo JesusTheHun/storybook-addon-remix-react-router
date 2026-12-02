@@ -14,6 +14,15 @@
     "moduleResolution": "bundler",
     "noImplicitAny": true,
     "noUncheckedIndexedAccess": false,
+    // Dependencies whose `.d.ts` files import `react` fall through to pnpm's hoist directory when
+    // their own island has no copy, which is how a foreign `@types/react` used to break the build.
+    // These mappings keep the whole program on this package's own versions.
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-router": ["./node_modules/react-router"],
+      "react-router/*": ["./node_modules/react-router/*"]
+    },
     "rootDir": "./src",
     "skipLibCheck": true,
     "target": "esnext"
