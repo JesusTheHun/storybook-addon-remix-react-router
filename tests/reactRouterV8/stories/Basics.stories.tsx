@@ -11,6 +11,12 @@ export const ZeroConfig = {
   render: () => <h1>Hi</h1>,
 };
 
+export const ThrowsOnRender = {
+  render: () => {
+    throw new Error('Thrown on render');
+  },
+};
+
 export const PreserveComponentState = {
   render: ({ id }: { id: string }) => {
     const [count, setCount] = useState(0);
