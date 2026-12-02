@@ -8,13 +8,15 @@ import { normalizeHistory } from '../utils/normalizeHistory';
 import { normalizeRouting } from '../utils/normalizeRouting';
 import { RouterLogger } from './RouterLogger';
 
+let routerInstanceCount = 0;
+
 export function StoryRouter() {
   const { addonParameters = {} } = useStory();
   const { hydrationData, routing, navigationHistory, location, future, fallback } = addonParameters;
 
   const decorateRouteObjects = useRouteObjectsDecorator();
 
-  const memoryRouter = useMemo(() => {
+  const { memoryRouter, routerKey } = useMemo(() => {
     const normalizedRoutes = normalizeRouting(routing);
     const decoratedRoutes = decorateRouteObjects(normalizedRoutes);
     const injectedRoutes = injectStory(decoratedRoutes, <RouterLogger />);
@@ -44,10 +46,19 @@ export function StoryRouter() {
       resolvedOptions.future = future;
     }
 
-    return createMemoryRouter(routesWithFallback as RouteObject[], resolvedOptions);
+    routerInstanceCount += 1;
+
+    return {
+      memoryRouter: createMemoryRouter(routesWithFallback as RouteObject[], resolvedOptions),
+      routerKey: routerInstanceCount,
+    };
   }, [decorateRouteObjects, hydrationData, location, navigationHistory, routing, future, fallback]);
 
-  return <RouterProvider router={memoryRouter} />;
+  // `RouterProvider` seeds its state from `router.state` on mount only : handing it another router
+  // keeps the state of the previous one, so a story selected after a failing one would still render
+  // the error of that failing one. Keying the provider by router instance remounts it whenever the
+  // router changes.
+  return <RouterProvider key={routerKey} router={memoryRouter} />;
 }
 
 function Fallback() {
