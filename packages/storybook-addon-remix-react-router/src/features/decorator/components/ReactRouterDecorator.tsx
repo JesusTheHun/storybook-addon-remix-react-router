@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { DeepRouteMatchesContext } from '../contexts/DeepRouteMatchesContext';
 import { StoryContext } from '../contexts/StoryContext';
 import { useRouteContextMatches } from '../hooks/useRouteContextMatches';
 import { LocationParameters, NavigationHistoryEntry, RouterParameters } from '../types';
+import { castParametersV2 } from '../utils/castParametersV2';
 import { StoryRouter } from './StoryRouter';
 
 export type ReactRouterDecoratorProps = {
   renderStory: (context: unknown) => React.ReactElement;
   storyContext: { args: Record<string, unknown> };
-  addonParameters: ReactRouterAddonStoryParameters;
+  rawAddonParameters: Record<string, unknown> | undefined;
 };
 
 export type ReactRouterAddonStoryParameters =
@@ -24,9 +25,13 @@ export type ReactRouterAddonStoryParameters =
 export const ReactRouterDecorator: React.FC<ReactRouterDecoratorProps> = ({
   renderStory,
   storyContext,
-  addonParameters,
+  rawAddonParameters,
 }) => {
   const deepRouteMatches = useRouteContextMatches();
+
+  // Normalizing on every render would produce a brand new object each time, hence a brand new
+  // router each time, so the result is memoized on the parameters given by Storybook.
+  const addonParameters = useMemo(() => castParametersV2(rawAddonParameters), [rawAddonParameters]);
 
   return (
     <StoryContext.Provider value={{ renderStory, storyContext, addonParameters }}>
