@@ -12,3 +12,4 @@ build-storybook.log
 tests-report
 
 packages/storybook-addon-remix-react-router/README.md
+packages/storybook-addon-remix-react-router/LICENSE
