@@ -278,6 +278,9 @@ Navigation events, loader and actions are logged, for you to better understand t
 
 ![Addon Panel](https://user-images.githubusercontent.com/94478/224843029-b37ff60d-10f8-4198-bbc3-f26e2775437f.png)
 
+When a newer version of the addon is out, the panel says so. The addon asks npm for it only when Storybook checks for its own updates :
+`storybook dev --no-version-updates` turns off both checks, and a Storybook built with `storybook build` makes neither.
+
 ## Compatibility
 
 This package aims to support `Storybook > 7` and `React >= 18`.  
