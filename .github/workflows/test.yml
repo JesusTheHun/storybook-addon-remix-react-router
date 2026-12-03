@@ -28,6 +28,9 @@ jobs:
       - name: Build packages
         run: pnpm --filter "storybook-addon-remix-react-router" run build
       
+      - name: Type-check
+        run: pnpm run typecheck
+
       - name: Vitest cache
         uses: actions/cache@v4
         with:
