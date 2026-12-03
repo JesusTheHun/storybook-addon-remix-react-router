@@ -1,33 +1,32 @@
-import { Meta, StoryObj } from '@storybook/react';
+import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import { reactRouterParameters } from '../../features/decorator/utils/routesHelpers/reactRouterParameters';
-import { withRouter } from '../../features/decorator/withRouter';
+import { NavLink, useLocation } from 'react-router';
+import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 import './NavMenu.css';
 
 const NavMenu = () => (
-  <nav>
+  <nav className={'nav-menu'}>
     <NavLink to={'/'}>Home</NavLink>
-    <NavLink to={'/parent'}>Parent without exact matching</NavLink>
+    <NavLink to={'/parent'}>Parent, active on its children too</NavLink>
     <NavLink to={'/parent/child1'} className={'sub-menu'}>
       Child 1
     </NavLink>
     <NavLink to={'/parent/child2'} className={'sub-menu'}>
       Child 2
     </NavLink>
-    <NavLink to={'/exact-parent'} end>
-      Parent with exact matching
+    <NavLink to={'/end-parent'} end>
+      Parent with end, active on its own path only
     </NavLink>
-    <NavLink to={'/exact-parent/child'} className={'sub-menu'}>
+    <NavLink to={'/end-parent/child'} className={'sub-menu'}>
       Child
     </NavLink>
   </nav>
 );
 
 const meta: Meta<typeof NavMenu> = {
+  title: 'Examples/NavMenu',
   component: NavMenu,
   render: () => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const { pathname } = useLocation();
 
     return (
@@ -63,11 +62,11 @@ export const Child: Story = {
   },
 };
 
-export const ExactChild: Story = {
+export const EndChild: Story = {
   parameters: {
     reactRouter: reactRouterParameters({
       location: {
-        path: '/exact-parent/child',
+        path: '/end-parent/child',
       },
     }),
   },

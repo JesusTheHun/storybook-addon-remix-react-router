@@ -1,8 +1,7 @@
-import { Meta, StoryObj } from '@storybook/react';
+import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
-import { reactRouterParameters } from '../../features/decorator/utils/routesHelpers/reactRouterParameters';
-import { withRouter } from '../../features/decorator/withRouter';
+import { Link, Outlet, useLocation } from 'react-router';
+import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 
 const FrameWithOutlet = () => {
   const { pathname } = useLocation();
@@ -28,6 +27,7 @@ const FrameContent = ({ label, backUrl }: { label: string; backUrl: string }) =>
 );
 
 const meta: Meta<typeof FrameWithOutlet> = {
+  title: 'Examples/FrameWithOutlet',
   component: FrameWithOutlet,
   parameters: {
     reactRouter: reactRouterParameters({

@@ -1,8 +1,7 @@
-import { Meta, StoryObj } from '@storybook/react';
+import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { reactRouterParameters } from '../../features/decorator/utils/routesHelpers/reactRouterParameters';
-import { withRouter } from '../../features/decorator/withRouter';
+import { Link } from 'react-router';
+import { reactRouterParameters, withRouter } from 'storybook-addon-remix-react-router';
 
 const ComponentWithLinkFn = () => (
   <main>
@@ -11,14 +10,15 @@ const ComponentWithLinkFn = () => (
 );
 
 const meta: Meta<typeof ComponentWithLinkFn> = {
-  title: 'v3/ComponentWithLink',
+  title: 'Examples/ComponentWithLink',
   component: ComponentWithLinkFn,
   parameters: {
     reactRouter: reactRouterParameters({
+      // With more than one top-level route, the addon cannot infer where the story starts
       location: { path: '/component' },
       routing: [
         {
-          // The component links to some peer outside it's subtree
+          // The component links to some peer outside its subtree
           path: 'component',
           useStoryElement: true,
         },

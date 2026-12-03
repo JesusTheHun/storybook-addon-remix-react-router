@@ -1,0 +1,17 @@
+/* Scoped to the menu : the stylesheet of a story applies to every story once it is loaded. */
+.nav-menu {
+  display: flex;
+  flex-flow: column;
+}
+
+.nav-menu a {
+  color: blue;
+}
+
+.nav-menu a.active {
+  color: red;
+}
+
+.nav-menu .sub-menu {
+  margin-left: 8px;
+}
