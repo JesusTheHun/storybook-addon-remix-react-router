@@ -216,6 +216,38 @@ If you want to accept a JSX and turn it into a `RouterRoute`, you can use the ex
 
 Just set `{ useStoryElement: true }` in the routing config object.
 
+### Links to a page outside the story
+
+The routing of a story usually declares the route of the story only.
+When the story follows a link to another path, no route matches it and react-router renders its `404 Not Found` error.
+To keep the story usable, give react-router something to render on that path.
+
+Render the story whatever the path, with a catch-all route.
+It suits a navigation menu, or any component whose links you do not need to follow :
+
+```tsx
+reactRouterParameters({
+  routing: { path: '*', useStoryElement: true },
+});
+```
+
+A catch-all route has no named path params. If your story reads them with `useParams`, keep its route,
+and add a catch-all route next to it to render a placeholder :
+
+```tsx
+reactRouterParameters({
+  // With more than one top-level route, the addon cannot infer where the story starts
+  location: { path: '/users/:userId', pathParams: { userId: '42' } },
+  routing: [
+    { path: '/users/:userId', useStoryElement: true },
+    { path: '*', element: <p>This page is not part of the story</p> },
+  ],
+});
+```
+
+You can also declare a route for each page the story links to.
+[EXAMPLES.md](https://github.com/JesusTheHun/storybook-addon-remix-react-router/blob/main/EXAMPLES.md) has a complete story for each of these setups.
+
 ## Initial data load
 
 If your routing uses a `loader` or a `lazy` route, react-router renders a fallback while the initial data load runs.  
@@ -234,6 +266,11 @@ export const MyStory = {
 
 The fallback is attached to the root route(s) as `hydrateFallbackElement`.  
 A route that defines its own `HydrateFallback` or `hydrateFallbackElement` keeps it, and `fallback` is ignored for that route.
+
+## Examples
+
+[EXAMPLES.md](https://github.com/JesusTheHun/storybook-addon-remix-react-router/blob/main/EXAMPLES.md) gathers complete stories for common setups, contributed by users of the addon :
+a navigation menu, a layout that renders an outlet, a component that links to another page, and a placeholder for the pages outside the story.
 
 ## Dedicated panel
 

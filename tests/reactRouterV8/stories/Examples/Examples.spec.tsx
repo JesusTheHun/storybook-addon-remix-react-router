@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as ComponentWithLinkStories from './ComponentWithLink.stories';
 import * as FrameWithOutletStories from './FrameWithOutlet.stories';
 import * as NavMenuStories from './NavMenu.stories';
+import * as NotFoundRouteStories from './NotFoundRoute.stories';
 
 // The stories shown in EXAMPLES.md.
 describe('Examples', () => {
@@ -82,6 +83,24 @@ describe('Examples', () => {
       await user.click(screen.getByRole('link', { name: 'go back' }));
 
       expect(screen.getByRole('link', { name: 'link' })).toBeInTheDocument();
+    });
+  });
+
+  describe('NotFoundRoute', () => {
+    const { NotFoundRoute } = composeStories(NotFoundRouteStories);
+
+    it('should render the fallback on a path outside the story, and go back to the story', async () => {
+      render(<NotFoundRoute />);
+      expect(screen.getByRole('heading', { name: 'User 42' })).toBeInTheDocument();
+
+      const user = userEvent.setup();
+      await user.click(screen.getByRole('link', { name: 'Settings' }));
+
+      expect(screen.getByText('This page is not part of the story')).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Go back' }));
+
+      expect(screen.getByRole('heading', { name: 'User 42' })).toBeInTheDocument();
     });
   });
 });
