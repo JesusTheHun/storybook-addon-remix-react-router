@@ -39,6 +39,21 @@ export default {
 } satisfies StorybookConfig;
 ```
 
+If your stories use CSF 4 (previously called CSF Next), also register the addon in your preview.
+It types the `reactRouter` parameter of your stories:
+
+```ts
+// .storybook/preview.ts
+import { definePreview } from '@storybook/react-vite';
+import addonReactRouter from 'storybook-addon-remix-react-router';
+
+export default definePreview({
+  addons: [addonReactRouter()],
+});
+```
+
+The addon does not decorate any story by itself: add `withRouter` where you need a router, as shown below.
+
 ## Decorate all stories of a component
 
 To add the router to all the stories of a component, simply add it to the `decorators` array.
@@ -91,6 +106,31 @@ export const FromHomePage = {
     }),
   },
 };
+```
+
+## Decorate stories written in CSF 4
+
+The decorator and the parameters are the same in CSF 4 :
+
+```tsx
+import preview from '../.storybook/preview';
+import { withRouter, reactRouterParameters } from 'storybook-addon-remix-react-router';
+
+const meta = preview.meta({
+  component: UserProfile,
+  decorators: [withRouter],
+});
+
+export const FromHomePage = meta.story({
+  parameters: {
+    reactRouter: reactRouterParameters({
+      location: {
+        pathParams: { userId: '42' },
+      },
+      routing: { path: '/users/:userId' },
+    }),
+  },
+});
 ```
 
 ## Decorate all stories, globally
