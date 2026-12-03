@@ -1,6 +1,6 @@
 import React from 'react';
-import type { Theme } from 'storybook/theming';
-import { withTheme } from 'storybook/theming';
+import type { Theme } from 'storybook/theming/emotion';
+import { withTheme } from 'storybook/theming/emotion';
 import { ObjectInspector } from 'react-inspector';
 
 interface InspectorProps {

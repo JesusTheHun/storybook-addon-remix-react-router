@@ -14,6 +14,7 @@ Check the compatibility table at the bottom.
 
 ## Recent changes
 
+✅ Support for Storybook 11 with `storybook-addon-remix-react-router@8`.  
 ✅ Support for React Router v8 with `storybook-addon-remix-react-router@7`.  
 ✅ Support for Storybook 10 with `storybook-addon-remix-react-router@6`.  
 ✅ Support for Storybook 9 with `storybook-addon-remix-react-router@5`.  
@@ -207,6 +208,7 @@ Here is a compatibility table :
 
 | Addon | React                 | Storybook | React Router              |
 |-------|-----------------------|-----------|---------------------------|
+| 8.x   | &gt;= 18.0.0          | 11.x      | 7.x \|\| 8.x <sup>1</sup> |
 | 7.x   | &gt;= 18.0.0          | 10.x      | 7.x \|\| 8.x <sup>1</sup> |
 | 6.x   | &gt;= 18.0.0          | 10.x      | 7.x                       |
 | 5.x   | &gt;= 16.8.0          | 9.x       | 7.x                       |
